@@ -1,0 +1,100 @@
+# Spendid --- Development Log
+
+**Document version:** 0.2  
+**Last updated:** 27 December 2026
+
+This file records completed work, learning, decisions, issues, and
+milestones. Add a new dated entry whenever meaningful work is completed.
+
+## 2026-12-25 --- Project planning baseline (v0.1)
+
+### Completed
+
+-   Confirmed the project working name: **Spendid**.
+-   Confirmed Android mobile as the initial platform.
+-   Selected Flutter and Dart as the planned application technologies.
+-   Established that the project is both a learning journey and a
+    portfolio project.
+-   Confirmed the intended audience: students initially, with broader
+    usefulness for everyone.
+-   Confirmed an offline-first, account-free product direction.
+-   Selected INR (₹) as the initial currency.
+-   Selected a dark, minimal visual direction as the initial design
+    direction.
+-   Confirmed income and expense tracking.
+-   Defined detailed transaction entry and an adaptive, mobile-friendly
+    transaction history.
+-   Confirmed a monthly overall budget for the initial version.
+-   Planned a home-screen widget showing a financial summary and a
+    quick-add action.
+-   Identified a notification-panel / Quick Settings tile as a later
+    enhancement.
+-   Defined initial product scope, user experience expectations, and
+    non-functional requirements.
+
+### Important product decisions
+
+-   No login or user account should be required.
+-   Initial financial data is stored locally on the device.
+-   Weekday labels should be calculated from the transaction date.
+-   The transaction history should adapt to a phone screen instead of
+    forcing a wide table.
+-   Android widgets may require native Android integration in addition
+    to Flutter.
+
+### Learning so far
+
+-   Product planning happens before implementation.
+-   Functional requirements describe what the app does.
+-   Non-functional requirements describe qualities such as reliability,
+    privacy, and usability.
+-   An MVP focuses on the smallest useful release.
+-   User journeys help identify screens and actions before coding.
+
+### Not yet completed
+
+-   No Flutter application code has been implemented in this project
+    milestone.
+-   No database schema has been finalized.
+-   No UI screens have been implemented or tested.
+-   No GitHub repository or commits have been created as part of this
+    milestone.
+-   No widget has been implemented.
+
+### Next milestone
+
+Complete the screen/navigation blueprint and initial data model, then
+create the Flutter project and GitHub repository.
+
+## 2026-12-27 --- Development foundation (v0.2)
+
+### Completed
+
+- Refined screen/navigation planning and initial SQLite data model.
+- Confirmed light and dark themes (light default), custom income/expense categories, integer paise storage and historical category rename behavior. Category deletion must preserve transactions.
+- Configured Flutter 3.50.1 and Dart 3.14.0 on the active macOS user account; verified Android toolchain and emulator.
+- Created the Flutter starter project at `~/development/spendid` and configured VS Code, including the `code` shell command and Flutter/Dart support.
+- Built and installed the Android debug APK successfully. Initial Gradle build took 445.6 seconds; dependencies were downloaded.
+- Manually tested the starter counter (0 to 5).
+- Practiced hot reload (counter retained 5) and hot restart (counter reset to 0). Restored the original theme.
+- Ran the default widget test successfully, intentionally caused a failure by expecting 10 instead of 0, restored the assertion and confirmed the test passed again.
+- Verified Git 2.54.0 and initialized the local repository with `git init -b main`.
+- Developer confirmed Git author name and email configured; values not independently verified.
+- Copied PROJECT_CONTEXT.md, DEVELOPMENT_LOG.md and NEXT_STEPS.md into the project root; Git status confirmed they are untracked.
+
+### Learning and issues
+
+- Flutter widgets, application entry point, state, hot reload versus restart, manual versus automated testing, and interpreting assertion failures.
+- Git working directory, staging area, commits and remote hosting.
+- Resolved Flutter PATH and ownership issues by using the SDK under the active macOS account.
+- Android CLI deprecation and emulator rendering warnings did not block the successful build. Other platform tooling and duplicate ADB warning can be revisited if relevant.
+
+### Current limitations
+
+- Only the generated Flutter starter app has been built and tested. No Spendid-specific UI, database, transactions, analytics, budget or widgets are implemented.
+- Git has no commits yet; no GitHub publication confirmed.
+- Updated v0.2 documentation prepared for replacement; copying it into the local repository remains pending.
+
+### Next milestone
+
+Verify updated documentation and Git identity, review files to stage, create the first commit and publish the repository. Then begin incremental SQLite implementation and tests.

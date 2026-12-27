@@ -1,6 +1,6 @@
 # Spendid --- Development Log
 
-**Document version:** 0.2  
+**Document version:** 0.3  
 **Last updated:** 27 December 2026
 
 This file records completed work, learning, decisions, issues, and
@@ -98,3 +98,26 @@ create the Flutter project and GitHub repository.
 ### Next milestone
 
 Verify updated documentation and Git identity, review files to stage, create the first commit and publish the repository. Then begin incremental SQLite implementation and tests.
+
+## 2026-12-27 --- GitHub publication (v0.3)
+
+### Completed
+
+- Verified v0.2 documentation in the project root, ran Flutter analysis with no issues and confirmed the starter widget test passed.
+- Staged the starter project and documentation and created the first commit. Changed the author email to GitHub noreply and amended the commit before publishing.
+- Created the public repository at https://github.com/TanishqScodes/spendid, configured origin over HTTPS and pushed main.
+- Verified first commit `3af6917`, synchronized local and remote branches, and a clean working tree.
+- Developer confirmed deleting the previously used access token after a screenshot exposure concern.
+
+### Learning and issues
+
+- Learned remotes, upstream tracking, GitHub HTTPS authentication and repository-scoped access tokens.
+- Ordinary account-password authentication failed. GitHub CLI installation was blocked by Homebrew ownership permissions; a fine-grained token enabled the first push instead. Homebrew ownership was left unchanged.
+- Documentation updates should occur at meaningful milestones, not every small change. Earlier log entries are retained as historical snapshots.
+
+### Current limitations and next milestone
+
+- Replacement GitHub authentication has not been confirmed; establish it before the next push. Never share tokens or store them in project files.
+- Full repository secret review has not been independently verified.
+- SQLite package selection, executable schema, persistence tests and all Spendid-specific features remain pending.
+- Next: learn SQLite integration, select dependencies, implement and test local persistence incrementally.

@@ -1,8 +1,8 @@
 # Spendid --- Next Steps
 
-**Version:** 0.2  
-**Current milestone:** Git and GitHub foundation  
-**Current status:** Starter app built and tested; local Git initialized; first commit pending  
+**Version:** 0.3  
+**Current milestone:** SQLite implementation  
+**Current status:** Starter app built and tested; first commit published; SQLite pending  
 **Last updated:** 27 December 2026
 
 ## Immediate next steps
@@ -24,19 +24,23 @@
 - [x] Complete manual counter test, hot reload/restart exercise and automated widget test.
 - [x] Restore intentionally modified test and verify passing result.
 
-### Step 3 --- Git and GitHub (current)
+### Step 3 --- Git and GitHub
 
 - [x] Confirm project folder and initialize Git on main.
 - [x] Configure Git author name/email (developer confirmed).
 - [x] Copy original project documentation into project root.
-- [ ] Replace local documentation with v0.2 files and verify contents.
-- [ ] Verify effective Git identity locally without sharing private email.
+- [x] Replace local documentation with v0.2 files and verify project context.
+- [x] Verify effective Git identity; use GitHub noreply email.
 - [ ] Review generated .gitignore, repository files and README for accuracy and secrets.
-- [ ] Stage reviewed files and create first meaningful commit.
-- [ ] Create GitHub repository with appropriate available name and confirmed visibility.
-- [ ] Connect remote, push main and verify commit online.
+- [x] Stage project files and create first meaningful commit.
+- [x] Create public GitHub repository.
+- [x] Connect remote, push main and verify commit online.
+- [x] Revoke previously used access token (developer confirmed).
+- [ ] Replace local documentation with v0.3 and review changes.
+- [ ] Commit documentation milestone; establish replacement authentication and push.
+- [ ] Revisit Homebrew ownership only when needed (deferred).
 
-### Step 4 --- Build incrementally
+### Step 4 --- Build incrementally (current)
 
 - [ ] Select SQLite package; explain dependencies and database initialization.
 - [ ] Finalize schema constraints, migrations and seed categories; implement and test local persistence.

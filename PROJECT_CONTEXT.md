@@ -1,8 +1,8 @@
 # Spendid --- Project Context
 
-**Document status:** Development foundation published; feature implementation pending\
-**Version:** 0.3\
-**Last updated:** 27 December 2026\
+**Document status:** SQLite foundation implemented and manually tested; feature UI pending\
+**Version:** 0.4\
+**Last updated:** 29 December 2026\
 **Platform:** Android first\
 **Project type:** Personal finance / expense tracking mobile
 application\
@@ -214,8 +214,7 @@ transaction entry and a compact financial summary.
 
 -   Flutter for the mobile application.
 -   Dart for application code.
--   SQLite-based local persistence (specific Flutter package to be
-    selected after evaluating current compatibility and learning needs).
+-   SQLite local persistence using `sqflite: ^2.4.8` and `path: ^1.9.1`.
 -   Git for version control.
 -   GitHub for public source hosting and development history.
 -   Flutter testing tools for automated tests.
@@ -253,11 +252,11 @@ Portfolio success also requires a clear README, screenshots, setup
 instructions, tests, a meaningful commit history, and an honest
 description of implemented versus planned features.
 
-## 14. Technical design (planned, not implemented)
+## 14. Technical design (schema version 1 implemented)
 
-SQLite is the selected local database approach. The Flutter package is not yet selected or installed. Proposed schema:
+SQLite is implemented in `lib/database/app_database.dart`. The database file is `spendid.db`. Implemented schema:
 
-| Table | Proposed fields |
+| Table | Implemented fields |
 |---|---|
 | transactions | id INTEGER, type TEXT, amount INTEGER (paise), category_id INTEGER, reason TEXT, date_time TEXT, payment_method TEXT, notes TEXT |
 | categories | id INTEGER, name TEXT, type TEXT, is_custom INTEGER, is_active INTEGER |
@@ -273,7 +272,7 @@ SQLite is the selected local database approach. The Flutter package is not yet s
 - Category management and transaction details use separate screens. Settings replaces any account/profile screen.
 - Local backup/restore and CSV export are planned; implementation details remain open.
 
-## 15. Development status — 27 December 2026
+## 15. Development status — 29 December 2026
 
 - Flutter/Dart environment configured on macOS; Android SDK and emulator operational.
 - Flutter starter project created at `~/development/spendid`; VS Code configured.
@@ -283,13 +282,17 @@ SQLite is the selected local database approach. The Flutter package is not yet s
 - First commit `3af6917` published to the public [GitHub repository](https://github.com/TanishqScodes/spendid). Local `main` was verified synchronized with `origin/main` and the working tree clean.
 - Git author email changed to GitHub noreply before publication.
 - HTTPS authentication succeeded using a repository-scoped token; the developer subsequently confirmed deleting that token. Replacement authentication is needed for future pushes.
-- No SQLite implementation or Spendid-specific features yet.
+- SQLite schema version 1 implemented; foreign keys enabled on open, 18 default categories seeded on creation (11 expense, 7 income).
+- Manual Android emulator checks verified CRUD, persistence across Flutter sessions and six constraint cases: negative/zero amounts, invalid type, missing category, duplicate budget month and missing reason. Test records removed; startup now opens the database without temporary writes.
+- Final `flutter analyze` reported no issues; `flutter test` passed one existing widget test. Permanent database tests are pending.
+- Local documentation commit `98f6b80` exists; database milestone commit and push pending. No Spendid-specific UI or repository layer yet.
 - Android-first development remains the priority; other platform tooling is deferred.
 
 ## 16. Open decisions
 
-- Select a compatible SQLite Flutter package and finalize executable schema and migration strategy.
-- Confirm budget carry-forward behavior, date/time handling, default category list and backup format.
+- Define migration strategy, shared database manager and permanent database tests. Investigate the observed nested-transaction warning (duplicate budget rejection and rollback nevertheless succeeded).
+- Validate nonblank reasons, category/type matching, month format and category names in the repository layer; soft deletion and rename behavior remain to be implemented.
+- Confirm budget carry-forward behavior, date/time handling and backup format.
 - Confirm final dashboard styling and balance calculation semantics before implementation. The user's dashboard reference remains the visual starting point.
 - Review README and repository contents as development progresses; repository name and public visibility are confirmed.
 - Homebrew ownership remains with the older macOS account; resolving write permissions is deferred.

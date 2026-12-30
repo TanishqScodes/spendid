@@ -1,9 +1,9 @@
 # Spendid --- Next Steps
 
-**Version:** 0.3  
-**Current milestone:** SQLite implementation  
-**Current status:** Starter app built and tested; first commit published; SQLite pending  
-**Last updated:** 27 December 2026
+**Version:** 0.4  
+**Current milestone:** SQLite milestone publication; Dart data models next  
+**Current status:** SQLite foundation implemented and manually tested; commit and push pending  
+**Last updated:** 29 December 2026
 
 ## Immediate next steps
 
@@ -36,14 +36,19 @@
 - [x] Create public GitHub repository.
 - [x] Connect remote, push main and verify commit online.
 - [x] Revoke previously used access token (developer confirmed).
-- [ ] Replace local documentation with v0.3 and review changes.
-- [ ] Commit documentation milestone; establish replacement authentication and push.
+- [x] Replace local documentation with v0.3 and review changes.
+- [x] Commit v0.3 documentation locally (98f6b80).
+- [ ] Establish replacement authentication and push unpublished commits.
 - [ ] Revisit Homebrew ownership only when needed (deferred).
 
 ### Step 4 --- Build incrementally (current)
 
-- [ ] Select SQLite package; explain dependencies and database initialization.
-- [ ] Finalize schema constraints, migrations and seed categories; implement and test local persistence.
+- [x] Select SQLite packages (sqflite and path); implement database initialization.
+- [x] Implement schema v1 and seed 18 categories; manually verify CRUD, persistence and six constraint tests.
+- [x] Remove temporary startup tests; final analysis and existing widget test passed.
+- [ ] Review v0.4 documentation and commit database milestone.
+- [ ] Implement and test Dart data models and repositories; share database manager and validate inputs.
+- [ ] Add permanent database tests, investigate nested-transaction warning and plan migrations.
 - [ ] Create app shell, navigation and light/dark themes.
 - [ ] Build reusable UI components and first screen.
 - [ ] Implement transaction entry, validation and persistence.
@@ -55,7 +60,7 @@
 - [ ] Investigate Android home-screen widget and later Quick Settings tile.
 - [ ] Test, polish, document and prepare release.
 
-The proposed implementation order starts with persistence to match the current learning goal; it may be adjusted together before coding. No feature implementation is complete yet.
+The proposed implementation order starts with persistence to match the current learning goal; it may be adjusted together before coding. The persistence foundation is implemented; user-facing features remain pending.
 
 ## Working agreement
 

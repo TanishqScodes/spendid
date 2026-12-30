@@ -1,7 +1,7 @@
 # Spendid --- Development Log
 
-**Document version:** 0.3  
-**Last updated:** 27 December 2026
+**Document version:** 0.4  
+**Last updated:** 29 December 2026
 
 This file records completed work, learning, decisions, issues, and
 milestones. Add a new dated entry whenever meaningful work is completed.
@@ -121,3 +121,25 @@ Verify updated documentation and Git identity, review files to stage, create the
 - Full repository secret review has not been independently verified.
 - SQLite package selection, executable schema, persistence tests and all Spendid-specific features remain pending.
 - Next: learn SQLite integration, select dependencies, implement and test local persistence incrementally.
+
+## 2026-12-29 --- SQLite foundation (v0.4)
+
+### Completed
+
+- Installed sqflite and path; implemented AppDatabase, schema version 1, four tables and foreign-key enforcement.
+- Seeded 11 expense and 7 income categories; repeated startup did not duplicate them.
+- Manually verified create, read, update and delete; a sample transaction persisted across Flutter sessions.
+- Verified rejection of negative and zero amounts, invalid type, nonexistent category, duplicate budget month and missing reason. Duplicate budget transaction rolled back; final counts: 0 transactions, 0 budgets, 0 settings, 18 categories.
+- Removed temporary test operations from main; retained database initialization before runApp. Final analysis reported no issues and the existing widget test passed (1 test).
+- Verified local documentation commit 98f6b80; database changes remain uncommitted at review.
+
+### Learning and limitations
+
+- Practiced async/await, SQL constraints, foreign keys, CRUD, integer paise, try/catch and atomic rollback.
+- NOT NULL does not reject empty strings; foreign keys do not enforce matching category types. Repository validation remains pending.
+- An unexpected nested-transaction warning occurred during the duplicate budget test; cause unresolved, expected rejection and rollback verified.
+- Shared database lifecycle, migrations, permanent automated database tests and category management remain pending. Persistence across device reboot was not tested.
+
+### Next milestone
+
+Review and commit v0.4 documentation and database code, restore GitHub authentication and push. Then implement Dart data models and repositories before feature UI.

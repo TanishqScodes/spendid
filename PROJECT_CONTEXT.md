@@ -1,8 +1,8 @@
 # Spendid --- Project Context
 
-**Document status:** SQLite foundation implemented and manually tested; feature UI pending\
-**Version:** 0.4\
-**Last updated:** 29 December 2026\
+**Document status:** SQLite foundation and financial data models implemented and tested; repository layer pending\
+**Version:** 0.5\
+**Last updated:** 31 December 2026\
 **Platform:** Android first\
 **Project type:** Personal finance / expense tracking mobile
 application\
@@ -272,21 +272,42 @@ SQLite is implemented in `lib/database/app_database.dart`. The database file is 
 - Category management and transaction details use separate screens. Settings replaces any account/profile screen.
 - Local backup/restore and CSV export are planned; implementation details remain open.
 
-## 15. Development status — 29 December 2026
+### Dart data models
 
-- Flutter/Dart environment configured on macOS; Android SDK and emulator operational.
-- Flutter starter project created at `~/development/spendid`; VS Code configured.
-- Android debug APK built and launched successfully. Manual counter test and default automated widget test passed. Hot reload/restart and intentional test failure exercises completed; original test restored and passed again.
-- Local Git repository initialized on `main`; author name and email configured according to the developer.
-- Three project documentation files copied into the project root.
-- First commit `3af6917` published to the public [GitHub repository](https://github.com/TanishqScodes/spendid). Local `main` was verified synchronized with `origin/main` and the working tree clean.
-- Git author email changed to GitHub noreply before publication.
-- HTTPS authentication succeeded using a repository-scoped token; the developer subsequently confirmed deleting that token. Replacement authentication is needed for future pushes.
-- SQLite schema version 1 implemented; foreign keys enabled on open, 18 default categories seeded on creation (11 expense, 7 income).
-- Manual Android emulator checks verified CRUD, persistence across Flutter sessions and six constraint cases: negative/zero amounts, invalid type, missing category, duplicate budget month and missing reason. Test records removed; startup now opens the database without temporary writes.
-- Final `flutter analyze` reported no issues; `flutter test` passed one existing widget test. Permanent database tests are pending.
-- Local documentation commit `98f6b80` exists; database milestone commit and push pending. No Spendid-specific UI or repository layer yet.
-- Android-first development remains the priority; other platform tooling is deferred.
+The financial data models are implemented in `lib/models/`:
+
+| Model | File | Purpose |
+|---|---|---|
+| Category | category.dart | Represents built-in and custom categories |
+| TransactionRecord | transaction_record.dart | Represents income and expense records |
+| MonthlyBudget | monthly_budget.dart | Represents an overall monthly budget |
+
+All three models use immutable properties, nullable IDs for unsaved records, and explicit `fromMap()` and `toMap()` conversion methods.
+
+Transaction dates use Dart's `DateTime` type and ISO-8601 strings for SQLite storage. Financial amounts remain positive integer paise by design; Dart-level validation is pending.
+
+Automated model tests are maintained in `test/models/`. All 12 model tests and the existing widget test passed on 31 December 2026.
+
+## 15. Development status — 31 December 2026
+
+- Flutter and Dart development environment configured on macOS.
+- Android SDK and emulator operational.
+- Flutter starter project created at `~/development/spendid`.
+- Android debug build and starter application verified.
+- Public GitHub repository established with the main branch tracking origin/main.
+- Initial project commit: `3af6917`.
+- Documentation milestone commit: `98f6b80`.
+- SQLite foundation commit: `b6c0ed8`, successfully published to GitHub.
+- SQLite schema version 1 implemented with four tables, foreign-key enforcement and 18 default categories.
+- Manual CRUD, persistence and database constraint tests completed.
+- Category, TransactionRecord and MonthlyBudget models implemented.
+- Database map conversion methods implemented for all three models.
+- Twelve financial model unit tests implemented and passed.
+- Complete Flutter test suite: 13 tests passed.
+- Static analysis: no issues found.
+- Data model milestone publication pending.
+- Repository layer, input validation, permanent database integration tests and feature UI remain pending.
+- Android-first development remains the priority.
 
 ## 16. Open decisions
 

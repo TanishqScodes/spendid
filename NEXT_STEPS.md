@@ -1,9 +1,9 @@
 # Spendid --- Next Steps
 
-**Version:** 0.4  
-**Current milestone:** SQLite milestone publication; Dart data models next  
-**Current status:** SQLite foundation implemented and manually tested; commit and push pending  
-**Last updated:** 29 December 2026
+**Version:** 0.5
+**Current milestone:** Financial data model publication; repository layer next
+**Current status:** Three financial models implemented; 13 automated tests passed
+**Last updated:** 31 December 2026
 
 ## Immediate next steps
 
@@ -38,7 +38,7 @@
 - [x] Revoke previously used access token (developer confirmed).
 - [x] Replace local documentation with v0.3 and review changes.
 - [x] Commit v0.3 documentation locally (98f6b80).
-- [ ] Establish replacement authentication and push unpublished commits.
+- [x] Establish replacement authentication and push SQLite milestone commits.
 - [ ] Revisit Homebrew ownership only when needed (deferred).
 
 ### Step 4 --- Build incrementally (current)
@@ -46,8 +46,17 @@
 - [x] Select SQLite packages (sqflite and path); implement database initialization.
 - [x] Implement schema v1 and seed 18 categories; manually verify CRUD, persistence and six constraint tests.
 - [x] Remove temporary startup tests; final analysis and existing widget test passed.
-- [ ] Review v0.4 documentation and commit database milestone.
-- [ ] Implement and test Dart data models and repositories; share database manager and validate inputs.
+- [x] Review v0.4 documentation, commit and publish database milestone.
+- [x] Implement Category, TransactionRecord and MonthlyBudget models.
+- [x] Implement fromMap() and toMap() conversion methods for all three models.
+- [x] Complete 12 model unit tests and verify all 13 automated tests.
+- [ ] Publish v0.5 financial data model milestone.
+- [ ] Establish shared database manager.
+- [ ] Implement category repository.
+- [ ] Implement transaction repository.
+- [ ] Implement monthly budget repository.
+- [ ] Implement settings persistence.
+- [ ] Implement repository-level input validation.
 - [ ] Add permanent database tests, investigate nested-transaction warning and plan migrations.
 - [ ] Create app shell, navigation and light/dark themes.
 - [ ] Build reusable UI components and first screen.

@@ -143,3 +143,40 @@ Verify updated documentation and Git identity, review files to stage, create the
 ### Next milestone
 
 Review and commit v0.4 documentation and database code, restore GitHub authentication and push. Then implement Dart data models and repositories before feature UI.
+
+## 2026-12-31 --- Financial data models (v0.5)
+
+### Completed
+
+- Published SQLite foundation commit `b6c0ed8` to GitHub.
+- Implemented immutable Category, TransactionRecord and MonthlyBudget models.
+- Implemented fromMap() and toMap() conversion methods.
+- Retained integer paise representation for financial amounts.
+- Implemented DateTime and ISO-8601 conversion for transaction dates.
+- Implemented nullable IDs for unsaved records and optional transaction notes.
+- Created 12 automated financial model unit tests.
+- Identified a missing transaction test using the expanded test reporter, added it and verified the complete suite.
+- Final Flutter static analysis reported no issues.
+- Complete automated test suite passed: 13 tests.
+
+### Learning
+
+- Dart classes, constructors and immutable properties.
+- Nullable types and default values.
+- Factory constructors and map conversion.
+- DateTime parsing and serialization.
+- Unit testing and assertion matchers.
+- Round-trip conversion testing.
+- Diagnosing missing tests using expanded test reports.
+
+### Current limitations
+
+- Model tests do not verify actual database operations.
+- Repository-level input validation remains pending.
+- Shared database lifecycle and migration strategy remain pending.
+- Timezone handling requires further consideration.
+- No Spendid-specific feature UI has been implemented.
+
+### Next milestone
+
+Publish the financial data model milestone. Implement the repository layer incrementally, including category management, transaction CRUD, monthly budget operations and automated database integration tests.
